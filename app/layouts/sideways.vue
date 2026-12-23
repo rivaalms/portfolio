@@ -64,7 +64,7 @@ onBeforeUnmount(() => motion?.revert())
       <nav aria-label="Main">
         <NuxtLink to="/">Front page</NuxtLink>
       </nav>
-      <p class="spot">{{ site.availability }}</p>
+      <p>{{ site.location }}</p>
     </header>
     <div ref="view" class="sideways-view" :class="{ driven }">
       <div ref="track" class="track" @focusin="onFocus">

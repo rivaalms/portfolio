@@ -51,7 +51,6 @@ export function convert({ profile, work, projects, skills }: Source) {
       name: profile.name,
       role: profile.headline,
       location: profile.location ?? '',
-      availability: profile.availability ?? '',
       email: profile.email,
       cv: profile.cvUrl ?? '',
       about: text(profile.bio_html, 'Profile bio'),

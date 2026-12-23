@@ -63,7 +63,7 @@ export function createTear() {
   const paper = new Texture(gl, { wrapS: gl.REPEAT, wrapT: gl.REPEAT })
   const image = new Image()
   image.onload = () => { paper.image = image }
-  image.src = '/paper.png'
+  image.src = '/paper.webp'
 
   const uniforms = {
     uPaper: { value: paper },

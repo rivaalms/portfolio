@@ -24,7 +24,6 @@ export type Content = {
     name: string
     role: string
     location: string
-    availability: string
     email: string
     cv: string
     about: string // HTML

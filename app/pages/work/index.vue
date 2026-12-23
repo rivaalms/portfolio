@@ -47,7 +47,7 @@ function pull(slug: string, index: number) {
               <p>{{ p.summary }}</p>
               <NuxtLink :to="`/work/${p.slug}`">Read the story</NuxtLink>
             </div>
-            <img :src="p.image" :alt="p.alt" width="1600" height="1000" loading="lazy">
+            <img :src="p.image" :alt="p.alt" width="1600" height="1000" :loading="open === p.slug ? 'eager' : 'lazy'">
           </div>
         </div>
       </li>

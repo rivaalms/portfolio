@@ -11,7 +11,7 @@ onMounted(() => {
 
 <template>
   <header class="masthead">
-    <p class="masthead-status spot">{{ site.availability }}</p>
+    <p>{{ site.location }}</p>
     <NuxtLink class="masthead-title" to="/">{{ site.paper }}</NuxtLink>
     <p class="masthead-date">{{ today }}</p>
   </header>

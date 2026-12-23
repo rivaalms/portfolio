@@ -22,7 +22,10 @@ useSeoMeta({
         <p>{{ site.pitch }}</p>
         <a class="more-link" href="#about">More about me</a>
         <dl>
-          <div v-if="site.location"><dt>Based in</dt><dd>{{ site.location }}</dd></div>
+          <div v-if="site.links.length">
+            <dt>Links</dt>
+            <dd class="links"><a v-for="link in site.links" :key="link.url" :href="link.url">{{ link.label }}</a></dd>
+          </div>
           <div><dt>Write to</dt><dd><a :href="`mailto:${site.email}`">{{ site.email }}</a></dd></div>
           <div v-if="site.cv"><dt>CV</dt><dd><a :href="site.cv">Download</a></dd></div>
         </dl>
