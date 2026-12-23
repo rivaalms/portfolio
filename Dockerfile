@@ -4,8 +4,11 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN npm test && npm run build
+RUN npm test && npx nuxt build
 
-FROM nginx:stable-alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/.output/public /usr/share/nginx/html
+FROM node:26-alpine
+WORKDIR /app
+COPY --from=build /app/.output ./
+USER node
+EXPOSE 3000
+CMD ["node", "server/index.mjs"]
