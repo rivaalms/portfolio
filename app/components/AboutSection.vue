@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { site } from '~/data/site'
 
 // The portrait starts so close that only printed dots show, and becomes a face as you scroll.
-const portrait = useTemplateRef<HTMLImageElement>('portrait')
+const portrait = useTemplateRef<HTMLElement>('portrait')
 let motion: gsap.MatchMedia | undefined
 onMounted(() => {
   gsap.registerPlugin(ScrollTrigger)
@@ -27,7 +27,7 @@ onUnmounted(() => motion?.revert())
     <p v-if="site.statement" class="statement">{{ site.statement }}</p>
 
     <figure v-if="site.portrait" class="portrait">
-      <div><img ref="portrait" :src="site.portrait.image" :alt="site.portrait.alt" width="1600" height="1000"></div>
+      <div><span ref="portrait" class="halftone"><img :src="site.portrait.image" :alt="site.portrait.alt" width="1600" height="1000"></span></div>
       <figcaption v-if="site.portraitCaption" class="meta">{{ site.portraitCaption }}</figcaption>
     </figure>
 

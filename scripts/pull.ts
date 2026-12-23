@@ -1,4 +1,4 @@
-// Copies the published data and pictures from the portfolio manager into this repository.
+// Copies the published data, pictures and CV from the portfolio manager into this repository.
 //   npm run pull                                   (manager on this computer)
 //   PORTFOLIO_API=https://... npm run pull         (manager on a server)
 // Nothing is written unless everything arrived and is complete, so a failed pull keeps the last good copy.
@@ -26,7 +26,7 @@ export function period(start: string, end?: string | null) {
 export function convert({ profile, work, projects, skills }: Source) {
   const problems: string[] = []
   const warnings: string[] = []
-  const pictures = new Map<string, Media>()
+  const files = new Map<string, Media>()
 
   const need = (value: unknown, message: string) => { if (!value) problems.push(message) }
   const text = (value: string | null | undefined, where: string) => {
@@ -38,13 +38,17 @@ export function convert({ profile, work, projects, skills }: Source) {
     if (!media) return
     if ((media.width ?? 1600) < 1600) warnings.push(`${where}: the picture is ${media.width}px wide, 1600px or more looks sharp.`)
     const image = `/content/${name}${extname(media.filename).toLowerCase()}`
-    pictures.set(image, media)
+    files.set(image, media)
     return { image, alt: media.alt }
   }
 
   need(profile.name, 'Profile: name is empty.')
   need(profile.headline, 'Profile: headline is empty.')
+  need(profile.pitch, 'Profile: pitch is empty, it is the opening line and the description for search engines.')
   need(profile.email, 'Profile: email is empty, or "Tampilkan ke publik" is off.')
+
+  const cv = filled<Media>(profile.cvFile)
+  if (cv) files.set('/content/cv.pdf', cv)
 
   const content: Content = {
     profile: {
@@ -52,9 +56,15 @@ export function convert({ profile, work, projects, skills }: Source) {
       role: profile.headline,
       location: profile.location ?? '',
       email: profile.email,
-      cv: profile.cvUrl ?? '',
+      cv: cv ? '/content/cv.pdf' : profile.cvUrl ?? '',
       about: text(profile.bio_html, 'Profile bio'),
       portrait: picture(profile.photo, 'portrait', 'Profile photo') ?? null,
+      portraitCaption: profile.photoCaption ?? '',
+      pitch: profile.pitch,
+      statement: profile.statement ?? '',
+      workIntro: profile.workIntro ?? '',
+      services: (profile.services ?? []).map(({ name, detail }: Doc) => ({ name, detail })),
+      interview: (profile.interview ?? []).map(({ question, answer }: Doc) => ({ question, answer })),
       links: (profile.socialLinks ?? []).map(({ label, url }: Doc) => ({ label, url })),
     },
     tools: names(skills),
@@ -69,7 +79,7 @@ export function convert({ profile, work, projects, skills }: Source) {
       if (!/^[a-z0-9-]+$/.test(p.slug)) problems.push(`${where}: slug "${p.slug}" may only hold a-z, 0-9 and dashes.`)
       need(p.year, `${where}: year is empty.`)
       const cover = picture(p.images?.[0], `project-${p.slug}`, where)
-      need(cover, `${where}: has no picture.`)
+      if (!cover) warnings.push(`${where}: has no picture, the Work page shows its result instead.`)
       const name = p.shortName || p.title
       if (name.length > 24) warnings.push(`${where}: "${name}" is long for the shelf, fill in shortName.`)
       return {
@@ -91,7 +101,7 @@ export function convert({ profile, work, projects, skills }: Source) {
     }),
   }
   need(content.projects.some(p => p.highlight), 'Projects: none is published and featured, the front page needs at least one.')
-  return { content, pictures, problems, warnings }
+  return { content, files, problems, warnings }
 }
 
 async function main() {
@@ -109,22 +119,22 @@ async function main() {
   const [profile, work, projects, skills] = await Promise.all([
     get('/api/globals/profile').then(r => r.json()), list('work-history'), list('projects'), list('skills'),
   ])
-  const { content, pictures, problems, warnings } = convert({ profile, work, projects, skills })
+  const { content, files, problems, warnings } = convert({ profile, work, projects, skills })
   for (const warning of warnings) console.warn(`Note: ${warning}`)
   if (problems.length) throw new Error(`Not ready yet, nothing was changed:\n- ${problems.join('\n- ')}`)
 
   // The address inside the data is the manager's own SERVER_URL, so only its path is used.
-  const files = await Promise.all([...pictures].map(async ([image, media]) => {
+  const downloads = await Promise.all([...files].map(async ([path, media]) => {
     const response = await get(new URL(media.url, api).pathname)
-    return { image, data: Buffer.from(await response.arrayBuffer()) }
+    return { path, data: Buffer.from(await response.arrayBuffer()) }
   }))
   await rm('public/content.new', { recursive: true, force: true })
   await mkdir('public/content.new')
-  for (const { image, data } of files) await writeFile(`public/content.new/${image.split('/').pop()}`, data)
+  for (const { path, data } of downloads) await writeFile(`public/content.new/${path.split('/').pop()}`, data)
   await rm('public/content', { recursive: true, force: true })
   await rename('public/content.new', 'public/content')
   await writeFile('app/data/content.json', `${JSON.stringify(content, null, 2)}\n`)
-  console.log(`Pulled ${projects.length} projects, ${work.length} jobs, ${skills.length} skills and ${files.length} pictures from ${api}.`)
+  console.log(`Pulled ${projects.length} projects, ${work.length} jobs, ${skills.length} skills and ${downloads.length} files from ${api}.`)
 }
 
 if (import.meta.main) {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { projects, site } from '~/data/site'
 
-useSeoMeta({ title: `Work, ${site.name}`, description: site.workIntro, ogTitle: `Work, ${site.name}`, ogDescription: site.workIntro })
+useSeoMeta({ title: `Work, ${site.name}`, description: site.workIntro || site.pitch, ogTitle: `Work, ${site.name}`, ogDescription: site.workIntro || site.pitch })
 
 definePageMeta({ layout: 'sideways' })
 
@@ -31,7 +31,7 @@ function pull(slug: string, index: number) {
   <div ref="shelf" class="shelf">
     <div class="shelf-intro prose">
       <NamePlate name="All work" />
-      <p>{{ site.workIntro }}</p>
+      <p v-if="site.workIntro">{{ site.workIntro }}</p>
     </div>
     <ul>
       <li v-for="(p, i) in projects" :key="p.slug" :class="{ open: open === p.slug }">
@@ -47,7 +47,8 @@ function pull(slug: string, index: number) {
               <p>{{ p.summary }}</p>
               <NuxtLink :to="`/work/${p.slug}`">Read the story</NuxtLink>
             </div>
-            <img :src="p.image" :alt="p.alt" width="1600" height="1000" :loading="open === p.slug ? 'eager' : 'lazy'">
+            <img v-if="p.image" :src="p.image" :alt="p.alt" :loading="open === p.slug ? 'eager' : 'lazy'" width="1600" height="1000">
+            <p v-else-if="p.result" class="pull-result">{{ p.result }}</p>
           </div>
         </div>
       </li>

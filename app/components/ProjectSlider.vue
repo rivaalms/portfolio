@@ -36,7 +36,7 @@ watch(embla, (api) => {
       <ul>
         <li v-for="p in projects" :key="p.slug">
           <NuxtLink :to="`/work/${p.slug}`" draggable="false">
-            <img :src="p.image" :alt="p.alt" width="1600" height="1000" loading="lazy" draggable="false">
+            <img v-if="p.image" :src="p.image" :alt="p.alt" loading="lazy" draggable="false" width="1600" height="1000">
             <h3>{{ p.title }}</h3>
             <p>{{ p.summary }}</p>
             <p class="meta">{{ [p.role, p.year].filter(Boolean).join(', ') }}</p>

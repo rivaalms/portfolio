@@ -22,7 +22,7 @@ useSeoMeta({
         <h1>{{ project.title }}</h1>
         <p>{{ project.summary }}</p>
       </header>
-      <img :src="project.image" :alt="project.alt" width="1600" height="1000">
+      <img v-if="project.image" :src="project.image" :alt="project.alt" width="1600" height="1000">
       <div class="story-body">
         <dl>
           <div v-if="project.client"><dt>Client</dt><dd>{{ project.client }}</dd></div>
@@ -43,7 +43,7 @@ useSeoMeta({
         <span class="meta">Next project</span>
         <span class="next-title">{{ next.title }}</span>
       </span>
-      <img :src="next.image" alt="" width="1600" height="1000" loading="lazy">
+      <img v-if="next.image" :src="next.image" alt="" loading="lazy" width="1600" height="1000">
     </NuxtLink>
   </div>
 </template>
