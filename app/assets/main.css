@@ -1,0 +1,223 @@
+:root {
+  --paper: #d2cdc2;
+  --ink: #1b1a17;
+  --soft: #55514a;
+  --spot: #97260f;
+  --line: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  --gap: clamp(1rem, 2.4vw, 2rem);
+  --head: 'Imbue Variable', 'Times New Roman', serif;
+  --body: 'Newsreader Variable', Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+html { scrollbar-gutter: stable; background: var(--paper) url('/paper.png'); -webkit-text-size-adjust: 100%; }
+body { padding: 0 var(--gap); color: var(--ink); font: 400 1.125rem/1.5 var(--body); }
+#__nuxt { max-width: 90rem; margin: 0 auto; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); mix-blend-mode: multiply; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+h1, h2, h3, .next-title { font-family: var(--head); font-weight: 600; line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--spot); outline-offset: 4px; }
+main:focus { outline: 0; }
+.meta, dt { color: var(--soft); font-size: 1rem; }
+
+button { padding: .55rem 1rem; border: 1px solid var(--ink); border-radius: 0; background: none; color: inherit; font: inherit; line-height: 1.2; cursor: pointer; }
+button:hover:enabled { background: var(--ink); color: var(--paper); }
+button:disabled { opacity: .4; cursor: default; }
+
+.skip { position: absolute; left: var(--gap); top: -4rem; z-index: 2; padding: .5rem 1rem; background: var(--ink); color: var(--paper); }
+.skip:focus { top: .5rem; }
+
+.tear { position: fixed; inset: 0; z-index: 10; width: 100% !important; height: 100% !important; }
+.tear[hidden] { display: none; }
+
+/* Bumper */
+.logo { display: block; height: auto; overflow: visible; }
+.bumper { position: fixed; inset: 0; z-index: 11; display: grid; place-items: center; overflow: hidden; background: var(--ink); color: var(--paper); animation: give-up 0s 6s forwards; }
+.bumper .logo { width: clamp(8rem, 22vmin, 14rem); filter: drop-shadow(0 3px 7px rgb(0 0 0 / .55)); animation: stamp .35s cubic-bezier(.2, .9, .3, 1); }
+@keyframes stamp { from { transform: scale(1.35); opacity: 0; } }
+@keyframes give-up { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .bumper { display: none; } }
+
+/* Masthead */
+.masthead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: var(--gap); padding-top: 1.1rem; }
+.masthead-title { font: 600 clamp(2rem, 4.2vw, 3.4rem)/1 'Grenze Gotisch Variable', serif; text-decoration: none; }
+.masthead-date { min-height: 1.5em; text-align: right; }
+.menu { display: flex; justify-content: center; gap: clamp(.75rem, 4vw, 2.5rem); margin: 1rem 0 var(--gap); border: solid var(--ink); border-width: 1px 0 3px; }
+.menu a { padding: .5rem .25rem; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+
+/* Front page */
+.nameplate { padding: clamp(.75rem, 2vw, 1.75rem); background: var(--ink); }
+.nameplate svg { display: block; width: 100%; height: auto; }
+.nameplate text { fill: var(--paper); font-family: var(--head); font-size: 100px; font-weight: 800; letter-spacing: 0; }
+
+.front { display: grid; grid-template-columns: 1fr 2.4fr; margin: var(--gap) 0; }
+.front-intro { padding-right: var(--gap); border-right: var(--line); }
+.front-intro h2 { font-size: clamp(2.4rem, 4.4vw, 4rem); }
+.front-intro > p { margin: 1rem 0 .75rem; font-size: 1.35rem; line-height: 1.4; }
+.front-intro dl { margin-top: 2rem; }
+.lead { padding-left: var(--gap); }
+.lead h2 { margin-bottom: .6rem; font-size: clamp(2.4rem, 5.6vw, 5.2rem); }
+.lead p:not(.meta) { max-width: 38em; font-size: 1.25rem; }
+.lead img { margin-top: 1.25rem; }
+.lead a, .slider a, .next { display: block; text-decoration: none; }
+.lead a:hover h2, .slider a:hover h3, .next:hover .next-title { text-decoration: underline; text-decoration-thickness: 2px; }
+
+dl > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; padding: .5rem 0; border-top: var(--line); }
+dd { overflow-wrap: anywhere; }
+.spot { color: var(--spot); font-weight: 600; }
+
+/* Slider */
+.more { padding: var(--gap) 0; border-top: 3px solid var(--ink); }
+.more-head { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: end; margin-bottom: var(--gap); }
+.more-head h2, .experience h2, .about > h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+.more-link { padding-bottom: .35rem; }
+.more-buttons { display: flex; margin-left: auto; gap: .5rem; }
+/* Blend here: Embla's transform on the list would cut the pictures off from the page behind it. */
+.slider { overflow: hidden; margin: -6px; padding: 6px; cursor: grab; user-select: none; mix-blend-mode: multiply; }
+.slider:active { cursor: grabbing; }
+.slider ul { --slide: 40%; display: flex; touch-action: pan-y pinch-zoom; }
+.slider li { flex: 0 0 var(--slide); min-width: 0; margin-right: var(--gap); padding-right: var(--gap); border-right: var(--line); }
+.slider li:last-child { flex-basis: calc(var(--slide) - var(--gap)); margin: 0; padding: 0; border: 0; }
+.slider h3 { margin: .9rem 0 .4rem; font-size: 1.9rem; }
+
+/* Experience */
+.experience { padding: var(--gap) 0 calc(var(--gap) * 2); border-top: 3px solid var(--ink); }
+.experience h2 { margin-bottom: var(--gap); }
+.experience li { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: .25rem var(--gap); align-items: baseline; padding: 1.1rem 0; border-top: var(--line); }
+.experience h3 { font-size: clamp(2rem, 3.6vw, 3.2rem); }
+.experience-role { font-weight: 600; }
+
+/* Work: a layout that runs sideways, with a rail in place of the masthead */
+#__nuxt:has(.sideways) { max-width: none; }
+.sideways { display: flex; align-items: flex-start; margin: 0 calc(var(--gap) * -1); }
+.sideways > .masthead, .sideways > .menu { display: none; }
+.rail, .sideways-view { position: sticky; top: 0; height: 100svh; }
+.rail { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: space-between; width: 5rem; padding: 1.25rem 0; border-right: 3px solid var(--ink); }
+.rail .logo { width: 2.75rem; }
+.rail nav, .rail p { writing-mode: vertical-rl; }
+.rail nav a { padding: .25rem .5rem; text-decoration: none; }
+.rail nav a:hover { text-decoration: underline; }
+.sideways-view { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.sideways-view.driven { overflow: clip; }
+/* Its own paper: the pictures blend with what is inside the moving track, not with the page behind it */
+.track { display: flex; width: max-content; min-width: 100%; height: 100%; background: var(--paper) url('/paper.png'); }
+.track main { flex: 1 0 auto; }
+.track .contact { flex: 0 0 max(34rem, 40vw); margin: 0; }
+.track .contact-mail { font-size: max(3.6rem, 4.4vw); }
+
+/* A shelf of spines, one of them pulled out */
+/* Sizes follow the screen width, so there is something to scroll on a wide monitor too */
+.shelf { --spine: clamp(4.5rem, 6vw, 8rem); --pull: max(32rem, 44vw); display: flex; height: 100%; }
+.shelf-intro { flex: 0 0 max(27rem, 34vw); padding: var(--gap); }
+.shelf-intro > p { margin-top: var(--gap); font-size: 1.35rem; line-height: 1.4; }
+.shelf ul { display: flex; flex: 1 0 auto; }
+.shelf li { display: flex; flex: 0 0 var(--spine); min-width: 0; border-left: var(--line); transition: flex .6s cubic-bezier(.7, 0, .2, 1); }
+.shelf li.open { flex: 1 0 calc(var(--spine) + var(--pull)); }
+.spine { flex: none; width: calc(var(--spine) - 1px); font-size: inherit; letter-spacing: 0; }
+.spine button { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 100%; padding: 1.1rem 0; border: 0; writing-mode: vertical-rl; font: 700 clamp(2.3rem, 3vw, 3.8rem)/1 var(--head); outline-offset: -5px; }
+.spine button[aria-disabled=true] { background: none; color: inherit; cursor: default; }
+.spine button:not([aria-disabled=true]):hover { background: color-mix(in srgb, white 35%, transparent); color: inherit; }
+.spine .meta { font-family: var(--body); font-weight: 400; line-height: 1; }
+/* contain: a 1600px picture must not decide how wide the open project is */
+.pull { flex: 1; min-width: 0; contain: inline-size; min-height: 0; overflow: hidden; visibility: hidden; transition: visibility .6s; }
+.open .pull { visibility: visible; border-left: var(--line); }
+.pull > div { display: flex; flex-direction: column; min-width: var(--pull); height: 100%; }
+.pull-text { padding: clamp(1.5rem, 6vh, 4rem) var(--gap); text-align: center; }
+.pull-text h3 { font-size: clamp(2rem, 3.4vw, 3.2rem); }
+.pull-text p { max-width: 26em; text-wrap: balance; margin: .75rem auto; }
+.pull img { flex: 1; min-height: 0; border-width: 1px 0 0; object-fit: cover; }
+
+/* About */
+.about { padding: var(--gap) 0 calc(var(--gap) * 2); border-top: 3px solid var(--ink); }
+.statement { margin: var(--gap) 0 calc(var(--gap) * 2); font: 500 clamp(2.4rem, 6.4vw, 6rem)/1 var(--head); letter-spacing: -.01em; text-wrap: balance; }
+.portrait { margin: 0; }
+.portrait div { overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--ink); mix-blend-mode: multiply; }
+.portrait img { height: 100%; border: 0; object-fit: cover; mix-blend-mode: normal; }
+.portrait figcaption { margin-top: .5rem; }
+.about .prose { margin: calc(var(--gap) * 2) 0; columns: 2; column-gap: calc(var(--gap) * 2); column-rule: var(--line); }
+.interview { display: grid; grid-template-columns: 1fr 2.4fr; gap: var(--gap); padding: var(--gap) 0 calc(var(--gap) * 2); border-top: var(--line); }
+.interview > h3 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+.interview details { border-bottom: var(--line); }
+.interview summary { display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 0; font: 600 clamp(1.7rem, 3vw, 2.6rem)/1.05 var(--head); cursor: pointer; list-style: none; }
+.interview summary::-webkit-details-marker { display: none; }
+.interview summary::after { content: '+'; font-weight: 300; }
+.interview details[open] summary::after { content: '\2212'; }
+.interview summary:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.interview details p { max-width: 36em; padding-bottom: 1.5rem; font-size: 1.25rem; }
+.columns { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding-top: var(--gap); border-top: var(--line); }
+.columns h3 { margin-bottom: 1rem; font-size: 2.2rem; }
+.columns li { padding: .5rem 0; border-top: var(--line); }
+.prose p + p { margin-top: 1em; }
+.prose p:first-of-type::first-letter { float: left; margin: .06em .08em 0 0; font: 700 4.6em/.74 var(--head); }
+.columns > div + div { margin-left: var(--gap); padding-left: var(--gap); border-left: var(--line); }
+.columns dl > div { display: block; }
+.columns dt { color: inherit; font-weight: 600; font-size: 1.125rem; }
+
+/* Project story */
+.story header { max-width: 62rem; margin: clamp(1.5rem, 5vw, 4rem) auto; text-align: center; }
+.story h1 { font-size: clamp(2.9rem, 8vw, 7rem); line-height: .94; }
+.story header p { max-width: 34em; margin: 1.25rem auto 0; font-size: 1.35rem; line-height: 1.4; }
+.story-body { display: grid; grid-template-columns: 1fr 2.4fr; gap: calc(var(--gap) * 2); margin: calc(var(--gap) * 1.5) 0 calc(var(--gap) * 3); }
+.result { max-width: 24em; margin-bottom: 2rem; font: 500 clamp(1.8rem, 3.2vw, 2.8rem)/1.1 var(--head); text-wrap: balance; }
+.story .prose { max-width: 36em; }
+.next { display: grid; grid-template-columns: 2.4fr 1fr; gap: var(--gap); align-items: center; padding: var(--gap) 0; border-top: 3px solid var(--ink); }
+.next .meta, .next-title { display: block; }
+.next-title { font-size: clamp(2.2rem, 5vw, 4.4rem); }
+
+/* Contact */
+.contact { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 calc(var(--gap) * -1); padding: calc(var(--gap) * 2) var(--gap); background: var(--ink); color: var(--paper); text-align: center; }
+.contact .logo { width: 4.5rem; margin: 0 auto 1.5rem; }
+.contact h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.contact-mail { display: inline-block; margin: 1rem 0 2rem; font: 700 clamp(2.2rem, 9.5vw, 9rem)/1 var(--head); overflow-wrap: anywhere; }
+.contact ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; }
+.contact :focus-visible { outline-color: var(--paper); }
+
+.missing { padding: 18vh 0; text-align: center; }
+.missing h1 { font-size: clamp(3rem, 9vw, 8rem); }
+.missing p { margin: 1rem 0 2rem; }
+
+@media (max-width: 48rem) {
+  .masthead { grid-template-columns: 1fr auto; }
+  .masthead-title { grid-column: 1 / -1; justify-self: center; order: -1; margin-bottom: .75rem; }
+  .masthead p { font-size: .95rem; }
+  .front, .story-body, .next, .interview, .experience li { grid-template-columns: 1fr; }
+  .front-intro { padding-right: 0; border: 0; }
+  .lead { margin-top: calc(var(--gap) * 2); padding-left: 0; border: 0; }
+  .columns { grid-auto-flow: row; }
+  .columns > div + div { margin: calc(var(--gap) * 2) 0 0; padding-left: 0; border: 0; }
+  .portrait div { aspect-ratio: 4 / 5; }
+  .slider ul { --slide: 82%; }
+  .about .prose { columns: 1; }
+}
+
+/* Keep in step with the media query in layouts/sideways.vue */
+@media (max-width: 44rem), (max-height: 34rem) {
+  /* The shelf lies down: spines stack, and one opens downwards */
+  .sideways { display: block; margin: 0; }
+  .sideways > .masthead { display: grid; }
+  .sideways > .menu { display: flex; }
+  .rail { display: none; }
+  .sideways-view { position: static; height: auto; overflow: visible; }
+  .track { display: block; width: auto; background: none; }
+  .track .contact { margin: 0 calc(var(--gap) * -1); }
+  .track .contact-mail { font-size: clamp(2.2rem, 9.5vw, 9rem); }
+  .shelf { display: block; height: auto; margin-bottom: calc(var(--gap) * 2); border-bottom: 1px solid var(--ink); }
+  .shelf-intro { padding: 0 0 var(--gap); }
+  .shelf ul { display: block; }
+  .shelf li { display: grid; grid-template-rows: auto 0fr; border: 0; border-top: var(--line); transition: grid-template-rows .5s cubic-bezier(.7, 0, .2, 1); }
+  .shelf li.open { grid-template-rows: auto 1fr; }
+  .spine { width: 100%; }
+  .spine button { padding: .8rem 0; writing-mode: horizontal-tb; }
+  .open .pull { border: 0; }
+  .pull > div { min-width: 0; }
+  .pull-text { padding: 0 0 1rem; text-align: left; }
+  .pull-text p { margin-inline: 0; }
+  .pull img { flex: none; border-width: 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf li, .pull { transition: none; }
+}

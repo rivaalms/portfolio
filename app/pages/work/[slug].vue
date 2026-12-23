@@ -1,0 +1,51 @@
+<script setup lang="ts">
+import { projects, site } from '~/data/site'
+
+const { slug } = useRoute().params
+const index = projects.findIndex(p => p.slug === slug)
+const project = projects[index]
+if (!project) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+const next = projects[(index + 1) % projects.length]!
+
+useSeoMeta({
+  title: `${project.title}, ${site.name}`,
+  description: project.summary,
+  ogTitle: project.title,
+  ogDescription: project.summary,
+})
+</script>
+
+<template>
+  <div>
+    <article class="story">
+      <header>
+        <h1>{{ project.title }}</h1>
+        <p>{{ project.summary }}</p>
+      </header>
+      <img :src="project.image" :alt="project.alt" width="1600" height="1000">
+      <div class="story-body">
+        <dl>
+          <div><dt>Client</dt><dd>{{ project.client }}</dd></div>
+          <div><dt>Role</dt><dd>{{ project.role }}</dd></div>
+          <div><dt>Year</dt><dd>{{ project.year }}</dd></div>
+          <div><dt>Built with</dt><dd>{{ project.stack }}</dd></div>
+          <div v-if="project.url"><dt>Live</dt><dd><a :href="project.url">Visit the site</a></dd></div>
+        </dl>
+        <div>
+          <p class="result">{{ project.result }}</p>
+          <div class="prose">
+            <p v-for="text in project.story" :key="text">{{ text }}</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <NuxtLink class="next" :to="`/work/${next.slug}`">
+      <span>
+        <span class="meta">Next project</span>
+        <span class="next-title">{{ next.title }}</span>
+      </span>
+      <img :src="next.image" alt="" width="1600" height="1000" loading="lazy">
+    </NuxtLink>
+  </div>
+</template>
