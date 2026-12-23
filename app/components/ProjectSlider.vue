@@ -39,7 +39,7 @@ watch(embla, (api) => {
             <img :src="p.image" :alt="p.alt" width="1600" height="1000" loading="lazy" draggable="false">
             <h3>{{ p.title }}</h3>
             <p>{{ p.summary }}</p>
-            <p class="meta">{{ p.role }}, {{ p.year }}</p>
+            <p class="meta">{{ [p.role, p.year].filter(Boolean).join(', ') }}</p>
           </NuxtLink>
         </li>
       </ul>

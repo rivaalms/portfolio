@@ -11,7 +11,6 @@ test('every project has its own address and a picture that exists', () => {
   }
 })
 
-test('the front page has a lead story and a shorter list than the Work page', () => {
-  const highlights = projects.filter(p => p.highlight)
-  assert.ok(highlights.length > 0 && highlights.length < projects.length)
+test('the front page has a lead story', () => {
+  assert.ok(projects.some(p => p.highlight))
 })

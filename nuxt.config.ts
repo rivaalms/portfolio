@@ -1,5 +1,6 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
+  devServer: { port: 3001 }, // the portfolio manager uses 3000
   css: [
     '@fontsource-variable/imbue/standard.css',
     '@fontsource-variable/newsreader/standard.css',

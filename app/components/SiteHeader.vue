@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { site } from '~/data/site'
+import { experience, site } from '~/data/site'
 
 const route = useRoute()
 // Set in the browser: a statically generated page would freeze on the build date.
@@ -18,7 +18,7 @@ onMounted(() => {
   <nav class="menu" aria-label="Main">
     <template v-if="route.path === '/'">
       <a href="#about">About</a>
-      <a href="#experience">Experience</a>
+      <a v-if="experience.length" href="#experience">Experience</a>
       <a href="#work">Work</a>
       <a href="#contact">Contact</a>
     </template>

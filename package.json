@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt generate",
+    "pull": "node scripts/pull.ts",
     "preview": "nuxt preview",
     "test": "node --test test/*.test.ts"
   },

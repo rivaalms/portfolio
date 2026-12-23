@@ -3,6 +3,7 @@ import { experience, projects, site } from '~/data/site'
 
 const highlights = projects.filter(p => p.highlight)
 const lead = highlights[0]
+const byline = lead && [[lead.role, lead.client && `for ${lead.client}`].filter(Boolean).join(' '), lead.year].filter(Boolean).join(', ')
 useSeoMeta({
   title: `${site.name}, ${site.role}`,
   description: site.pitch,
@@ -21,7 +22,7 @@ useSeoMeta({
         <p>{{ site.pitch }}</p>
         <a class="more-link" href="#about">More about me</a>
         <dl>
-          <div><dt>Based in</dt><dd>{{ site.location }}</dd></div>
+          <div v-if="site.location"><dt>Based in</dt><dd>{{ site.location }}</dd></div>
           <div><dt>Write to</dt><dd><a :href="`mailto:${site.email}`">{{ site.email }}</a></dd></div>
           <div v-if="site.cv"><dt>CV</dt><dd><a :href="site.cv">Download</a></dd></div>
         </dl>
@@ -30,8 +31,8 @@ useSeoMeta({
       <article v-if="lead" class="lead">
         <NuxtLink :to="`/work/${lead.slug}`">
           <h2>{{ lead.title }}</h2>
-          <p>{{ lead.result }}</p>
-          <p class="meta">{{ lead.role }} for {{ lead.client }}, {{ lead.year }}</p>
+          <p>{{ lead.result || lead.summary }}</p>
+          <p class="meta">{{ byline }}</p>
           <img :src="lead.image" :alt="lead.alt" width="1600" height="1000">
         </NuxtLink>
       </article>
@@ -39,15 +40,15 @@ useSeoMeta({
 
     <AboutSection />
 
-    <section id="experience" class="experience" aria-labelledby="experience-title">
+    <section v-if="experience.length" id="experience" class="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
       <ol>
-        <li v-for="job in experience" :key="job.company">
+        <li v-for="job in experience" :key="job.company + job.period + job.role">
           <p class="meta">{{ job.period }}</p>
           <h3>{{ job.company }}</h3>
           <div>
             <p class="experience-role">{{ job.role }}</p>
-            <p>{{ job.summary }}</p>
+            <div v-if="job.summary" class="rich" v-html="job.summary" />
           </div>
         </li>
       </ol>

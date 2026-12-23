@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { convert, period, type Source } from '../scripts/pull.ts'
+
+const picture = { url: 'http://elsewhere:3000/api/media/file/shot.PNG', filename: 'shot.PNG', alt: 'A screen', width: 1920 }
+const project = { title: 'Online shop', slug: 'online-shop', summary: 'A shop.', year: 2026, featured: true, images: [picture] }
+const source = (change: Partial<Source> = {}): Source => ({
+  profile: { name: 'A', headline: 'Developer', email: 'a@example.com', phone: '0800' }, work: [], projects: [project], skills: [], ...change,
+})
+
+test('empty optional fields fall back or stay empty, and the phone number is left out', () => {
+  const { content, pictures, problems } = convert(source())
+  assert.deepEqual(problems, [])
+  const [p] = content.projects
+  assert.deepEqual([p!.name, p!.year, p!.client, p!.role, p!.image], ['Online shop', '2026', '', '', '/content/project-online-shop.png'])
+  assert.deepEqual([...pictures.keys()], ['/content/project-online-shop.png'])
+  assert.equal(content.profile.portrait, null)
+  assert.doesNotMatch(JSON.stringify(content), /0800/)
+})
+
+test('role comes from the job, the employer is never called the client, and draft relations are skipped', () => {
+  const { content } = convert(source({
+    projects: [
+      { ...project, workHistory: { company: 'Employer', position: 'Engineer' }, skills: [{ name: 'Vue' }, 7], techStack: ['Go'] },
+      { ...project, slug: 'b', workHistory: 3, skills: [7], techStack: ['Go', 'Vue'] },
+    ],
+    skills: [{ name: 'Vue' }],
+  }))
+  const [a, b] = content.projects
+  assert.deepEqual([a!.role, a!.client, a!.stack], ['Engineer', '', 'Vue'])
+  assert.deepEqual([b!.role, b!.stack], ['', 'Go, Vue'])
+  assert.deepEqual(content.tools, ['Vue'])
+})
+
+test('everything that blocks publishing is reported at once', () => {
+  const { problems } = convert(source({
+    profile: { name: 'A', headline: 'Developer', bio_html: '<img src="http://x/api/media/file/a.png">' },
+    projects: [{ ...project, slug: '../up', year: null, images: [], featured: false }],
+  }))
+  for (const word of ['email', 'inside the text', 'slug', 'year', 'no picture', 'featured']) {
+    assert.ok(problems.some(p => p.includes(word)), word)
+  }
+})
+
+test('periods', () => {
+  assert.equal(period('2024-01-01T12:00:00.000Z'), '2024 to now')
+  assert.equal(period('2020-03-01T12:00:00.000Z', '2022-01-01T12:00:00.000Z'), '2020 to 2022')
+  assert.equal(period('2020-03-01T12:00:00.000Z', '2020-09-01T12:00:00.000Z'), '2020')
+})

@@ -8,6 +8,7 @@ const portrait = useTemplateRef<HTMLImageElement>('portrait')
 let motion: gsap.MatchMedia | undefined
 onMounted(() => {
   gsap.registerPlugin(ScrollTrigger)
+  if (!portrait.value) return
   motion = gsap.matchMedia()
   motion.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.fromTo(portrait.value, { scale: 5 }, {
@@ -23,18 +24,16 @@ onUnmounted(() => motion?.revert())
 <template>
   <section id="about" class="about" aria-labelledby="about-title">
     <h2 id="about-title">About me</h2>
-    <p class="statement">{{ site.statement }}</p>
+    <p v-if="site.statement" class="statement">{{ site.statement }}</p>
 
-    <figure class="portrait">
+    <figure v-if="site.portrait" class="portrait">
       <div><img ref="portrait" :src="site.portrait.image" :alt="site.portrait.alt" width="1600" height="1000"></div>
-      <figcaption class="meta">{{ site.portrait.caption }}</figcaption>
+      <figcaption v-if="site.portraitCaption" class="meta">{{ site.portraitCaption }}</figcaption>
     </figure>
 
-    <div class="prose">
-      <p v-for="text in site.about" :key="text">{{ text }}</p>
-    </div>
+    <div v-if="site.about" class="prose rich" v-html="site.about" />
 
-    <div class="interview">
+    <div v-if="site.interview.length" class="interview">
       <h3>The interview</h3>
       <div>
         <details v-for="(item, i) in site.interview" :key="item.question" name="interview" :open="i === 0">
@@ -44,14 +43,14 @@ onUnmounted(() => motion?.revert())
       </div>
     </div>
 
-    <div class="columns">
-      <div>
+    <div v-if="site.services.length || site.tools.length || site.press.length" class="columns">
+      <div v-if="site.services.length">
         <h3>Services offered</h3>
         <dl>
           <div v-for="s in site.services" :key="s.name"><dt>{{ s.name }}</dt><dd>{{ s.detail }}</dd></div>
         </dl>
       </div>
-      <div>
+      <div v-if="site.tools.length">
         <h3>Tools of the trade</h3>
         <ul>
           <li v-for="tool in site.tools" :key="tool">{{ tool }}</li>

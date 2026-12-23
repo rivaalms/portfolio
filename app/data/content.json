@@ -1,0 +1,167 @@
+{
+  "profile": {
+    "name": "Your Name",
+    "role": "Your job title",
+    "location": "Your City",
+    "availability": "Available for work",
+    "email": "you@example.com",
+    "cv": "",
+    "about": "<p>Open with the work you want more of. A recruiter decides within a few lines whether to keep reading, so put your role, your years of experience and your strongest field right here.</p><p>Use the second paragraph for how you work: who you have worked with, which part of a project you own, and what a client can expect from the first week to the launch.</p>",
+    "portrait": {
+      "image": "/content/portrait.png",
+      "alt": "Sample portrait"
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com"
+      }
+    ]
+  },
+  "tools": [
+    "Tool one",
+    "Tool two",
+    "Tool three",
+    "Tool four",
+    "Tool five",
+    "Tool six"
+  ],
+  "experience": [
+    {
+      "period": "2024 to now",
+      "company": "Current company",
+      "role": "Your role",
+      "summary": "<p>What you are responsible for, and one result you are proud of.</p>"
+    },
+    {
+      "period": "2022 to 2024",
+      "company": "Previous company",
+      "role": "Your role",
+      "summary": "<p>What you built or led there, and what changed because of it.</p>"
+    },
+    {
+      "period": "2020 to 2022",
+      "company": "First company",
+      "role": "Your role",
+      "summary": "<p>What you learned there that you still use today.</p>"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "project-one",
+      "name": "Project one",
+      "highlight": true,
+      "title": "Your best project goes on the front page",
+      "summary": "One sentence on what it is and who uses it.",
+      "result": "Put the outcome here: what got faster, bigger or easier for the client.",
+      "client": "Client name",
+      "role": "Your role",
+      "year": "2026",
+      "stack": "Nuxt, GSAP",
+      "image": "/content/sample-1.png",
+      "alt": "Sample picture: two spheres on a table",
+      "story": "<p>Start with the problem. Who was the client, what was not working, and why did it matter to them? Two or three sentences are enough for someone who has never heard of the project.</p><p>Then your part. Name the decisions you made yourself and the reason behind each one. If you worked in a team, say who did what, because a recruiter will ask.</p><p>Close with what changed. Use a number if you have one, a quote from the client if you do not, and one thing you would do differently today.</p>",
+      "url": "https://example.com"
+    },
+    {
+      "slug": "project-two",
+      "name": "Project two",
+      "highlight": true,
+      "title": "Second project headline",
+      "summary": "One sentence on what it is and who uses it.",
+      "result": "Put the outcome here.",
+      "client": "Client name",
+      "role": "Your role",
+      "year": "2026",
+      "stack": "Tools you used",
+      "image": "/content/sample-2.png",
+      "alt": "Sample picture: hills under a low sun",
+      "story": "<p>Start with the problem. Who was the client, what was not working, and why did it matter to them? Two or three sentences are enough for someone who has never heard of the project.</p><p>Then your part. Name the decisions you made yourself and the reason behind each one. If you worked in a team, say who did what, because a recruiter will ask.</p><p>Close with what changed. Use a number if you have one, a quote from the client if you do not, and one thing you would do differently today.</p>",
+      "url": ""
+    },
+    {
+      "slug": "project-three",
+      "name": "Project three",
+      "highlight": true,
+      "title": "Third project headline",
+      "summary": "One sentence on what it is and who uses it.",
+      "result": "Put the outcome here.",
+      "client": "Client name",
+      "role": "Your role",
+      "year": "2025",
+      "stack": "Tools you used",
+      "image": "/content/sample-3.png",
+      "alt": "Sample picture: a flight of steps",
+      "story": "<p>Start with the problem. Who was the client, what was not working, and why did it matter to them? Two or three sentences are enough for someone who has never heard of the project.</p><p>Then your part. Name the decisions you made yourself and the reason behind each one. If you worked in a team, say who did what, because a recruiter will ask.</p><p>Close with what changed. Use a number if you have one, a quote from the client if you do not, and one thing you would do differently today.</p>",
+      "url": ""
+    },
+    {
+      "slug": "project-four",
+      "name": "Project four",
+      "highlight": true,
+      "title": "Fourth project headline",
+      "summary": "One sentence on what it is and who uses it.",
+      "result": "Put the outcome here.",
+      "client": "Client name",
+      "role": "Your role",
+      "year": "2025",
+      "stack": "Tools you used",
+      "image": "/content/sample-4.png",
+      "alt": "Sample picture: a row of arches",
+      "story": "<p>Start with the problem. Who was the client, what was not working, and why did it matter to them? Two or three sentences are enough for someone who has never heard of the project.</p><p>Then your part. Name the decisions you made yourself and the reason behind each one. If you worked in a team, say who did what, because a recruiter will ask.</p><p>Close with what changed. Use a number if you have one, a quote from the client if you do not, and one thing you would do differently today.</p>",
+      "url": ""
+    },
+    {
+      "slug": "project-five",
+      "name": "Project five",
+      "highlight": false,
+      "title": "Fifth project headline",
+      "summary": "One sentence on what it is and who uses it.",
+      "result": "Put the outcome here.",
+      "client": "Client name",
+      "role": "Your role",
+      "year": "2024",
+      "stack": "Tools you used",
+      "image": "/content/sample-5.png",
+      "alt": "Sample picture: a spiral",
+      "story": "<p>Start with the problem. Who was the client, what was not working, and why did it matter to them? Two or three sentences are enough for someone who has never heard of the project.</p><p>Then your part. Name the decisions you made yourself and the reason behind each one. If you worked in a team, say who did what, because a recruiter will ask.</p><p>Close with what changed. Use a number if you have one, a quote from the client if you do not, and one thing you would do differently today.</p>",
+      "url": ""
+    },
+    {
+      "slug": "project-six",
+      "name": "Project six",
+      "highlight": false,
+      "title": "Sixth project headline",
+      "summary": "One sentence on what it is and who uses it.",
+      "result": "Put the outcome here.",
+      "client": "Client name",
+      "role": "Your role",
+      "year": "2024",
+      "stack": "Tools you used",
+      "image": "/content/sample-2.png",
+      "alt": "Sample picture: hills under a low sun",
+      "story": "<p>Start with the problem. Who was the client, what was not working, and why did it matter to them? Two or three sentences are enough for someone who has never heard of the project.</p><p>Then your part. Name the decisions you made yourself and the reason behind each one. If you worked in a team, say who did what, because a recruiter will ask.</p><p>Close with what changed. Use a number if you have one, a quote from the client if you do not, and one thing you would do differently today.</p>",
+      "url": ""
+    },
+    {
+      "slug": "project-seven",
+      "name": "Project seven",
+      "highlight": false,
+      "title": "Seventh project headline",
+      "summary": "One sentence on what it is and who uses it.",
+      "result": "Put the outcome here.",
+      "client": "Client name",
+      "role": "Your role",
+      "year": "2023",
+      "stack": "Tools you used",
+      "image": "/content/sample-4.png",
+      "alt": "Sample picture: a row of arches",
+      "story": "<p>Start with the problem. Who was the client, what was not working, and why did it matter to them? Two or three sentences are enough for someone who has never heard of the project.</p><p>Then your part. Name the decisions you made yourself and the reason behind each one. If you worked in a team, say who did what, because a recruiter will ask.</p><p>Close with what changed. Use a number if you have one, a quote from the client if you do not, and one thing you would do differently today.</p>",
+      "url": ""
+    }
+  ]
+}

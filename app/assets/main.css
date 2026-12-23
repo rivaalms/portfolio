@@ -15,7 +15,7 @@ ul, ol { list-style: none; }
 html { scrollbar-gutter: stable; background: var(--paper) url('/paper.png'); -webkit-text-size-adjust: 100%; }
 body { padding: 0 var(--gap); color: var(--ink); font: 400 1.125rem/1.5 var(--body); }
 #__nuxt { max-width: 90rem; margin: 0 auto; }
-img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); mix-blend-mode: multiply; }
+img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border: 1px solid var(--ink); mix-blend-mode: multiply; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 h1, h2, h3, .next-title { font-family: var(--head); font-weight: 600; line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
 :focus-visible { outline: 3px solid var(--spot); outline-offset: 4px; }
@@ -72,7 +72,7 @@ dd { overflow-wrap: anywhere; }
 /* Slider */
 .more { padding: var(--gap) 0; border-top: 3px solid var(--ink); }
 .more-head { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: end; margin-bottom: var(--gap); }
-.more-head h2, .experience h2, .about > h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+.more-head h2, .experience > h2, .about > h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
 .more-link { padding-bottom: .35rem; }
 .more-buttons { display: flex; margin-left: auto; gap: .5rem; }
 /* Blend here: Embla's transform on the list would cut the pictures off from the page behind it. */
@@ -85,9 +85,9 @@ dd { overflow-wrap: anywhere; }
 
 /* Experience */
 .experience { padding: var(--gap) 0 calc(var(--gap) * 2); border-top: 3px solid var(--ink); }
-.experience h2 { margin-bottom: var(--gap); }
-.experience li { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: .25rem var(--gap); align-items: baseline; padding: 1.1rem 0; border-top: var(--line); }
-.experience h3 { font-size: clamp(2rem, 3.6vw, 3.2rem); }
+.experience > h2 { margin-bottom: var(--gap); }
+.experience > ol > li { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: .25rem var(--gap); align-items: baseline; padding: 1.1rem 0; border-top: var(--line); }
+.experience > ol > li > h3 { font-size: clamp(2rem, 3.6vw, 3.2rem); }
 .experience-role { font-weight: 600; }
 
 /* Work: a layout that runs sideways, with a rail in place of the masthead */
@@ -150,7 +150,13 @@ dd { overflow-wrap: anywhere; }
 .columns { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding-top: var(--gap); border-top: var(--line); }
 .columns h3 { margin-bottom: 1rem; font-size: 2.2rem; }
 .columns li { padding: .5rem 0; border-top: var(--line); }
-.prose p + p { margin-top: 1em; }
+/* Text written in the portfolio manager's editor */
+.rich :is(p, ul, ol, h2, h3, h4, blockquote) + * { margin-top: 1em; }
+.rich ul { list-style: disc; }
+.rich ol { list-style: decimal; }
+.rich :is(ul, ol) { padding-left: 1.2em; }
+/* Keeps the large first letter with a paragraph that is shorter than the letter is tall */
+.prose p:first-of-type { display: flow-root; break-inside: avoid; }
 .prose p:first-of-type::first-letter { float: left; margin: .06em .08em 0 0; font: 700 4.6em/.74 var(--head); }
 .columns > div + div { margin-left: var(--gap); padding-left: var(--gap); border-left: var(--line); }
 .columns dl > div { display: block; }
@@ -183,7 +189,7 @@ dd { overflow-wrap: anywhere; }
   .masthead { grid-template-columns: 1fr auto; }
   .masthead-title { grid-column: 1 / -1; justify-self: center; order: -1; margin-bottom: .75rem; }
   .masthead p { font-size: .95rem; }
-  .front, .story-body, .next, .interview, .experience li { grid-template-columns: 1fr; }
+  .front, .story-body, .next, .interview, .experience > ol > li { grid-template-columns: 1fr; }
   .front-intro { padding-right: 0; border: 0; }
   .lead { margin-top: calc(var(--gap) * 2); padding-left: 0; border: 0; }
   .columns { grid-auto-flow: row; }
