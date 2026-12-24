@@ -1,5 +1,5 @@
 // Two sources: content.json is copied from the portfolio manager by `npm run pull`, so do not edit it by hand.
-// Only the name of the newspaper and the press list are written here.
+// Only the name of the newspaper, the address of the site and the press list are written here.
 import content from './content.json' with { type: 'json' }
 
 export type Project = {
@@ -50,6 +50,7 @@ export const site = {
   ...profile,
   tools,
   paper: 'The Portfolio Post',
+  address: 'https://rivaalmero.me', // also in public/robots.txt
   // Awards, talks, articles. The column stays hidden while this list is empty.
   press: [] as { year: string, title: string, where: string, url: string }[],
 }

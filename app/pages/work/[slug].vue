@@ -8,7 +8,8 @@ if (!project) throw createError({ statusCode: 404, statusMessage: 'Page not foun
 const next = projects[(index + 1) % projects.length]!
 
 useSeoMeta({
-  title: `${project.title}, ${site.name}`,
+  // The headline alone often leaves out the project's name, which is what people search for.
+  title: `${project.title.includes(project.name) ? '' : `${project.name}: `}${project.title}, ${site.name}`,
   description: project.summary,
   ogTitle: project.title,
   ogDescription: project.summary,

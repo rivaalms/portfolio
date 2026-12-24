@@ -6,7 +6,7 @@ export default defineNuxtConfig({
   // Make the pages and their pictures during the build, so the server needs no image library. That library
   // differs per processor, and the Docker image is built once for both.
   $production: { image: { provider: 'ipxStatic' } },
-  nitro: { prerender: { crawlLinks: true, routes: ['/'] } },
+  nitro: { prerender: { crawlLinks: true, routes: ['/', '/sitemap.xml'] } },
   css: [
     '@fontsource-variable/imbue/standard.css',
     '@fontsource-variable/newsreader/standard.css',

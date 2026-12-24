@@ -10,6 +10,25 @@ useSeoMeta({
   ogTitle: `${site.name}, ${site.role}`,
   ogDescription: site.pitch,
 })
+// Tells search engines whose site this is, and which profiles elsewhere are the same person's.
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      mainEntity: {
+        '@type': 'Person',
+        name: site.name,
+        jobTitle: site.role,
+        description: site.pitch,
+        url: site.address,
+        image: site.portrait ? site.address + site.portrait.image : undefined,
+        sameAs: site.links.map(link => link.url),
+      },
+    }),
+  }],
+})
 </script>
 
 <template>
