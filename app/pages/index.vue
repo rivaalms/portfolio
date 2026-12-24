@@ -36,7 +36,7 @@ useSeoMeta({
           <h2>{{ lead.title }}</h2>
           <p>{{ lead.result || lead.summary }}</p>
           <p class="meta">{{ byline }}</p>
-          <span v-if="lead.image" class="print"><img :src="lead.image" :alt="lead.alt" width="1600" height="1000"></span>
+          <span v-if="lead.image" class="print"><NuxtImg format="webp" :src="lead.image" :alt="lead.alt" sizes="sm:100vw md:70vw 2xl:70vw" /></span>
         </NuxtLink>
       </article>
     </div>

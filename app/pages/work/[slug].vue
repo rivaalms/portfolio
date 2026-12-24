@@ -22,7 +22,7 @@ useSeoMeta({
         <h1>{{ project.title }}</h1>
         <p>{{ project.summary }}</p>
       </header>
-      <span v-if="project.image" class="print"><img :src="project.image" :alt="project.alt" width="1600" height="1000"></span>
+      <span v-if="project.image" class="print"><NuxtImg format="webp" :src="project.image" :alt="project.alt" sizes="sm:100vw lg:100vw" /></span>
       <div class="story-body">
         <dl>
           <div v-if="project.client"><dt>Client</dt><dd>{{ project.client }}</dd></div>
@@ -37,8 +37,8 @@ useSeoMeta({
         </div>
       </div>
       <div v-if="project.pictures.length" class="story-pictures">
-        <figure v-for="p in project.pictures" :key="p.image">
-          <span class="print"><img :src="p.image" :alt="p.alt" loading="lazy" width="1600" height="1000"></span>
+        <figure v-for="(p, i) in project.pictures" :key="p.image">
+          <span class="print"><NuxtImg format="webp" :src="p.image" :alt="p.alt" :sizes="i % 2 === 0 && i === project.pictures.length - 1 ? 'sm:100vw lg:100vw' : 'sm:100vw md:50vw 2xl:50vw'" loading="lazy" /></span>
           <figcaption class="meta" aria-hidden="true">{{ p.alt }}</figcaption>
         </figure>
       </div>
@@ -49,7 +49,7 @@ useSeoMeta({
         <span class="meta">Next project</span>
         <span class="next-title">{{ next.title }}</span>
       </span>
-      <span v-if="next.image" class="print"><img :src="next.image" alt="" loading="lazy" width="1600" height="1000"></span>
+      <span v-if="next.image" class="print"><NuxtImg format="webp" :src="next.image" alt="" sizes="sm:100vw md:30vw 2xl:30vw" loading="lazy" /></span>
     </NuxtLink>
   </div>
 </template>

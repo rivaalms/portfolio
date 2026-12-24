@@ -28,7 +28,7 @@ onUnmounted(() => motion?.revert())
 
     <div v-if="site.portrait || site.about" class="bio">
       <figure v-if="site.portrait" class="portrait">
-        <div><span ref="portrait" class="halftone"><img :src="site.portrait.image" :alt="site.portrait.alt" width="1600" height="1000"></span></div>
+        <div><span ref="portrait" class="halftone"><NuxtImg format="webp" :src="site.portrait.image" :alt="site.portrait.alt" sizes="sm:100vw md:60vw xl:60vw" /></span></div>
         <figcaption v-if="site.portraitCaption" class="meta">{{ site.portraitCaption }}</figcaption>
       </figure>
       <div v-if="site.about" class="prose rich" v-html="site.about" />
