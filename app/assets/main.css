@@ -15,7 +15,11 @@ body, h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 html { scrollbar-gutter: stable; background: var(--paper) url('/paper.webp'); -webkit-text-size-adjust: 100%; }
 body { padding: 0 var(--edge); color: var(--ink); font: 400 1.125rem/1.5 var(--body); }
-img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border: 1px solid var(--ink); mix-blend-mode: multiply; }
+img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border: 1px solid var(--ink); }
+/* A picture in its own colours, with a hint of the paper's grain on top. The filter turns the paper into
+   near-white without colour, so multiplying it adds the relief and no tint. Opacity sets how thick it looks. */
+.print { position: relative; display: block; isolation: isolate; }
+.print::after { content: ''; position: absolute; inset: 0; background: url('/paper.webp'); filter: grayscale(1) brightness(1.2); mix-blend-mode: multiply; opacity: .6; pointer-events: none; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 h1, h2, h3, .next-title { font-family: var(--head); font-weight: 600; line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
 :focus-visible { outline: 3px solid var(--spot); outline-offset: 4px; }
@@ -61,7 +65,7 @@ button:disabled { opacity: .4; cursor: default; }
 .lead { padding-left: var(--gap); }
 .lead h2 { margin-bottom: .6rem; font-size: clamp(2.4rem, 5.6vw, 5.2rem); }
 .lead p:not(.meta) { max-width: 38em; font-size: 1.25rem; }
-.lead img { margin-top: 1.25rem; }
+.lead .print { margin-top: 1.25rem; }
 .lead a, .slider a, .next { display: block; text-decoration: none; }
 .lead a:hover h2, .slider a:hover h3, .next:hover .next-title { text-decoration: underline; text-decoration-thickness: 2px; }
 
@@ -76,7 +80,7 @@ dd { overflow-wrap: anywhere; }
 .more-link { padding-bottom: .35rem; }
 .more-buttons { display: flex; margin-left: auto; gap: .5rem; }
 /* Blend here: Embla's transform on the list would cut the pictures off from the page behind it. */
-.slider { overflow: hidden; margin: -6px; padding: 6px; cursor: grab; user-select: none; mix-blend-mode: multiply; }
+.slider { overflow: hidden; margin: -6px; padding: 6px; cursor: grab; user-select: none; }
 .slider:active { cursor: grabbing; }
 .slider ul { --slide: 40%; display: flex; touch-action: pan-y pinch-zoom; }
 .slider li { flex: 0 0 var(--slide); min-width: 0; margin-right: var(--gap); padding-right: var(--gap); border-right: var(--line); }
@@ -101,7 +105,7 @@ dd { overflow-wrap: anywhere; }
 .rail nav a:hover { text-decoration: underline; }
 .sideways-view { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; }
 .sideways-view.driven { overflow: clip; }
-/* Its own paper: the pictures blend with what is inside the moving track, not with the page behind it */
+/* Its own paper, so the paper moves along with the track */
 .track { display: flex; width: max-content; min-width: 100%; height: 100%; background: var(--paper) url('/paper.webp'); }
 .track main { flex: 1 0 auto; }
 .track .contact { flex: 0 0 max(34rem, 40vw); margin: 0; }
@@ -135,15 +139,16 @@ dd { overflow-wrap: anywhere; }
 /* About */
 .about { padding-block: var(--gap) calc(var(--gap) * 2); border-top: 3px solid var(--ink); }
 .statement { margin: var(--gap) 0 calc(var(--gap) * 2); font: 500 clamp(2.4rem, 6.4vw, 6rem)/1 var(--head); letter-spacing: -.01em; text-wrap: balance; }
-.portrait { margin: 0; }
-.portrait div { overflow: hidden; width: 100%; aspect-ratio: 16 / 9; max-height: 85svh; border: 1px solid var(--ink); mix-blend-mode: multiply; }
+/* The portrait comes first in the page, so it opens the story on a phone, and sits on the right on a wide screen */
+.bio { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--gap) * 2); align-items: start; margin-bottom: calc(var(--gap) * 2); }
+.portrait { order: 1; margin: 0; }
+.portrait div { overflow: hidden; width: 100%; aspect-ratio: 1; max-height: 85svh; border: 1px solid var(--ink); mix-blend-mode: multiply; }
 /* The portrait is printed in dots. The dots are averaged with the picture, and the contrast then turns each
    point into ink or paper, so dark parts get large dots. They are drawn on screen, so they stay sharp at any size. */
 .halftone { --dot: 6px; position: relative; display: block; overflow: hidden; height: 100%; background: #fff; filter: contrast(12); opacity: .9; }
 .halftone img { height: 100%; border: 0; mix-blend-mode: normal; filter: grayscale(1); }
 .halftone::after { content: ''; position: absolute; inset: 0; opacity: .5; background: radial-gradient(#000, #fff 71%) 0 0 / var(--dot) var(--dot), radial-gradient(#000, #fff 71%) calc(var(--dot) / 2) calc(var(--dot) / 2) / var(--dot) var(--dot); background-blend-mode: multiply; }
 .portrait figcaption { margin-top: .5rem; }
-.about .prose { margin: calc(var(--gap) * 2) 0; columns: 28rem; column-gap: calc(var(--gap) * 2); column-rule: var(--line); }
 .interview { display: grid; grid-template-columns: 1fr 2.4fr; gap: var(--gap); padding: var(--gap) 0 calc(var(--gap) * 2); border-top: var(--line); }
 .interview > h3 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
 .interview details { border-bottom: var(--line); }
@@ -174,7 +179,8 @@ dd { overflow-wrap: anywhere; }
 .story header p { max-width: 34em; margin: 1.25rem auto 0; font-size: 1.35rem; line-height: 1.4; }
 .story-body { display: grid; grid-template-columns: 1fr 2.4fr; gap: calc(var(--gap) * 2); margin: calc(var(--gap) * 1.5) 0 calc(var(--gap) * 3); }
 .result { max-width: 24em; margin-bottom: 2rem; font: 500 clamp(1.8rem, 3.2vw, 2.8rem)/1.1 var(--head); text-wrap: balance; }
-.story .prose { max-width: 36em; }
+:is(.story, .bio) .prose { max-width: 36em; }
+.bio .prose { font-size: clamp(1.125rem, 1.7vw, 2rem); }
 .story-pictures { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-bottom: calc(var(--gap) * 3); }
 .story-pictures figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .story-pictures figure { margin: 0; }
@@ -184,7 +190,7 @@ dd { overflow-wrap: anywhere; }
 .next-title { font-size: clamp(2.2rem, 5vw, 4.4rem); }
 
 /* The picture stays within one screen on a wide monitor */
-.story > img { max-height: 85svh; }
+.story > .print img { max-height: 85svh; }
 
 /* Contact */
 .contact { display: flex; flex-direction: column; align-items: center; justify-content: center; margin-inline: calc(var(--edge) * -1); padding: calc(var(--gap) * 2) var(--edge); background: var(--ink); color: var(--paper); text-align: center; }
@@ -203,14 +209,14 @@ dd { overflow-wrap: anywhere; }
   .masthead { grid-template-columns: 1fr auto; }
   .masthead-title { grid-column: 1 / -1; justify-self: center; order: -1; margin-bottom: .75rem; }
   .masthead p { font-size: .95rem; }
-  .front, .story-body, .story-pictures, .next, .interview, .experience > ol > li { grid-template-columns: 1fr; }
+  .front, .bio, .story-body, .story-pictures, .next, .interview, .experience > ol > li { grid-template-columns: 1fr; }
   .front-intro { padding-right: 0; border: 0; }
   .lead { margin-top: calc(var(--gap) * 2); padding-left: 0; border: 0; }
   .columns { grid-auto-flow: row; }
   .columns > div + div { margin: calc(var(--gap) * 2) 0 0; padding-left: 0; border: 0; }
+  .portrait { order: 0; }
   .portrait div { aspect-ratio: 4 / 5; }
   .slider ul { --slide: 82%; }
-  .about .prose { columns: 1; }
 }
 
 /* Keep in step with the media query in layouts/sideways.vue */
@@ -243,8 +249,10 @@ dd { overflow-wrap: anywhere; }
   .shelf li, .pull { transition: none; }
 }
 
-/* All work: the picture is larger than its frame and drifts across it (--x and --y come from pages/work/index.vue) */
+/* Parallax: these pictures are larger than their frame and drift across it. AboutSection.vue moves the portrait,
+   pages/work/index.vue sets --x and --y for All work. */
 @media (prefers-reduced-motion: no-preference) {
+  .portrait .halftone { height: 120%; will-change: transform; }
   .pull-frame img { width: 140%; max-width: none; transform: translateX(calc(var(--x, .5) * -40% / 1.4)); }
   .open .pull-frame img { will-change: transform; }
 }

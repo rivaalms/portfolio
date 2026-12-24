@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { site } from '~/data/site'
 
-// The portrait starts so close that only printed dots show, and becomes a face as you scroll.
+// The portrait is taller than its frame (see main.css) and drifts down in it, so it scrolls slower than the page.
 const portrait = useTemplateRef<HTMLElement>('portrait')
 let motion: gsap.MatchMedia | undefined
 onMounted(() => {
@@ -11,10 +11,10 @@ onMounted(() => {
   if (!portrait.value) return
   motion = gsap.matchMedia()
   motion.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.fromTo(portrait.value, { scale: 5 }, {
-      scale: 1,
+    gsap.fromTo(portrait.value, { yPercent: -100 / 6 }, {
+      yPercent: 0,
       ease: 'none',
-      scrollTrigger: { trigger: portrait.value!.parentElement, start: 'top bottom', end: 'center center', scrub: true },
+      scrollTrigger: { trigger: portrait.value!.parentElement, scrub: true },
     })
   })
 })
@@ -26,12 +26,13 @@ onUnmounted(() => motion?.revert())
     <h2 id="about-title">About me</h2>
     <p v-if="site.statement" class="statement">{{ site.statement }}</p>
 
-    <figure v-if="site.portrait" class="portrait">
-      <div><span ref="portrait" class="halftone"><img :src="site.portrait.image" :alt="site.portrait.alt" width="1600" height="1000"></span></div>
-      <figcaption v-if="site.portraitCaption" class="meta">{{ site.portraitCaption }}</figcaption>
-    </figure>
-
-    <div v-if="site.about" class="prose rich" v-html="site.about" />
+    <div v-if="site.portrait || site.about" class="bio">
+      <figure v-if="site.portrait" class="portrait">
+        <div><span ref="portrait" class="halftone"><img :src="site.portrait.image" :alt="site.portrait.alt" width="1600" height="1000"></span></div>
+        <figcaption v-if="site.portraitCaption" class="meta">{{ site.portraitCaption }}</figcaption>
+      </figure>
+      <div v-if="site.about" class="prose rich" v-html="site.about" />
+    </div>
 
     <div v-if="site.interview.length" class="interview">
       <h3>The interview</h3>

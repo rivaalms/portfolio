@@ -67,7 +67,7 @@ function pull(slug: string, index: number) {
               <p>{{ p.summary }}</p>
               <NuxtLink :to="`/work/${p.slug}`">Read the story</NuxtLink>
             </div>
-            <div v-if="p.image" class="pull-frame">
+            <div v-if="p.image" class="pull-frame print">
               <img :src="p.image" :alt="p.alt" :loading="open === p.slug ? 'eager' : 'lazy'" width="1600" height="1000">
             </div>
             <p v-else-if="p.result" class="pull-result">{{ p.result }}</p>
