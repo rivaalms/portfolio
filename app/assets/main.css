@@ -142,12 +142,8 @@ dd { overflow-wrap: anywhere; }
 /* The portrait comes first in the page, so it opens the story on a phone, and sits on the right on a wide screen */
 .bio { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--gap) * 2); align-items: start; margin-bottom: calc(var(--gap) * 2); }
 .portrait { order: 1; margin: 0; }
-.portrait div { overflow: hidden; width: 100%; aspect-ratio: 1; max-height: 85svh; border: 1px solid var(--ink); mix-blend-mode: multiply; }
-/* The portrait is printed in dots. The dots are averaged with the picture, and the contrast then turns each
-   point into ink or paper, so dark parts get large dots. They are drawn on screen, so they stay sharp at any size. */
-.halftone { --dot: 6px; position: relative; display: block; overflow: hidden; height: 100%; background: #fff; filter: contrast(12); opacity: .9; }
-.halftone img { height: 100%; border: 0; mix-blend-mode: normal; filter: grayscale(1); }
-.halftone::after { content: ''; position: absolute; inset: 0; opacity: .5; background: radial-gradient(#000, #fff 71%) 0 0 / var(--dot) var(--dot), radial-gradient(#000, #fff 71%) calc(var(--dot) / 2) calc(var(--dot) / 2) / var(--dot) var(--dot); background-blend-mode: multiply; }
+.portrait div { overflow: hidden; width: 100%; aspect-ratio: 1; max-height: 85svh; border: 1px solid var(--ink); }
+.portrait :is(span, img) { display: block; height: 100%; border: 0; }
 .portrait figcaption { margin-top: .5rem; }
 .interview { display: grid; grid-template-columns: 1fr 2.4fr; gap: var(--gap); padding: var(--gap) 0 calc(var(--gap) * 2); border-top: var(--line); }
 .interview > h3 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
@@ -252,7 +248,7 @@ dd { overflow-wrap: anywhere; }
 /* Parallax: these pictures are larger than their frame and drift across it. AboutSection.vue moves the portrait,
    pages/work/index.vue sets --x and --y for All work. */
 @media (prefers-reduced-motion: no-preference) {
-  .portrait .halftone { height: 120%; will-change: transform; }
+  .portrait span { height: 120%; will-change: transform; }
   .pull-frame img { width: 140%; max-width: none; transform: translateX(calc(var(--x, .5) * -40% / 1.4)); }
   .open .pull-frame img { will-change: transform; }
 }
