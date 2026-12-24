@@ -13,6 +13,11 @@ useSeoMeta({
   description: project.summary,
   ogTitle: project.title,
   ogDescription: project.summary,
+  // JPEG, because not every chat app shows WebP.
+  ...project.image && {
+    ogImage: site.address + useImage()(project.image, { width: 1200, height: 630, fit: 'cover', format: 'jpeg' }),
+    ogImageAlt: project.alt,
+  },
 })
 </script>
 

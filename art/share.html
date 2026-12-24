@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- The picture chat apps show with a link to the site: public/share.jpg, 1200 × 630.
+     To make it again: `python3 -m http.server 4180` in the project folder, open /art/share.html
+     in a 1200 × 630 window, and save a screenshot. -->
+<meta charset="utf-8">
+<title>Share picture</title>
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/imbue/standard.css">
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/newsreader/standard.css">
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/grenze-gotisch/index.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { display: grid; grid-template: auto auto 1fr / 1fr 330px; column-gap: 44px; width: 1200px; height: 630px; padding: 26px 48px 40px; overflow: hidden; background: #d2cdc2 url('../public/paper.webp'); color: #1b1a17; }
+  .paper { grid-column: 1 / -1; padding-bottom: 16px; border-bottom: 4px solid; font: 600 46px/1 'Grenze Gotisch Variable'; text-align: center; }
+  svg { grid-column: 1 / -1; width: 100%; margin: 22px 0 26px; padding: 18px 26px; background: #1b1a17; }
+  text { fill: #d2cdc2; font: 800 100px 'Imbue Variable'; }
+  h1 { font: 600 92px/1 'Imbue Variable'; letter-spacing: -.01em; }
+  p { margin-top: 16px; font: 400 37px/1.3 'Newsreader Variable'; text-wrap: pretty; }
+  img { width: 330px; height: 100%; min-height: 0; border: 1px solid; object-fit: cover; object-position: 50% 44%; }
+  section { min-height: 0; }
+</style>
+<div class="paper">The Portfolio Post</div>
+<svg viewBox="0 0 451 74"><text x="0" y="72" textLength="451" lengthAdjust="spacingAndGlyphs">RIVA ALMERO</text></svg>
+<section>
+  <h1>Software Engineer</h1>
+  <p>I build web software for hospitals and clinics, from live video consultations to insurance claim checks.</p>
+</section>
+<img src="../public/content/portrait.webp" alt="">
