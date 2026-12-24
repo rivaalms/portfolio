@@ -36,6 +36,12 @@ useSeoMeta({
           <div v-if="project.story" class="prose rich" v-html="project.story" />
         </div>
       </div>
+      <div v-if="project.pictures.length" class="story-pictures">
+        <figure v-for="p in project.pictures" :key="p.image">
+          <img :src="p.image" :alt="p.alt" loading="lazy" width="1600" height="1000">
+          <figcaption class="meta" aria-hidden="true">{{ p.alt }}</figcaption>
+        </figure>
+      </div>
     </article>
 
     <NuxtLink class="next" :to="`/work/${next.slug}`">

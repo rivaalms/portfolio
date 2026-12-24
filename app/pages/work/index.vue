@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import gsap from 'gsap'
 import { projects, site } from '~/data/site'
 
 useSeoMeta({ title: `Work, ${site.name}`, description: site.workIntro || site.pitch, ogTitle: `Work, ${site.name}`, ogDescription: site.workIntro || site.pitch })
@@ -9,6 +10,25 @@ definePageMeta({ layout: 'sideways' })
 const open = useState('open-project', () => projects[0]?.slug)
 const shelf = useTemplateRef<HTMLDivElement>('shelf')
 const slideTo = inject<(x: number) => void>('slideTo')
+
+// The picture drifts behind its frame: 1 where it enters the screen (right or bottom), 0 where it leaves.
+// Read every frame, because opening a project moves the frame without any scrolling. main.css picks the axis.
+function drift() {
+  const frame = shelf.value?.querySelector<HTMLElement>('.open .pull-frame')
+  if (!frame) return
+  const box = frame.getBoundingClientRect()
+  frame.style.setProperty('--x', String(gsap.utils.clamp(0, 1, box.right / (innerWidth + box.width))))
+  frame.style.setProperty('--y', String(gsap.utils.clamp(0, 1, box.bottom / (innerHeight + box.height))))
+}
+let motion: gsap.MatchMedia | undefined
+onMounted(() => {
+  motion = gsap.matchMedia()
+  motion.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.ticker.add(drift)
+    return () => gsap.ticker.remove(drift)
+  })
+})
+onBeforeUnmount(() => motion?.revert())
 
 function pull(slug: string, index: number) {
   if (open.value === slug) return
@@ -47,7 +67,9 @@ function pull(slug: string, index: number) {
               <p>{{ p.summary }}</p>
               <NuxtLink :to="`/work/${p.slug}`">Read the story</NuxtLink>
             </div>
-            <img v-if="p.image" :src="p.image" :alt="p.alt" :loading="open === p.slug ? 'eager' : 'lazy'" width="1600" height="1000">
+            <div v-if="p.image" class="pull-frame">
+              <img :src="p.image" :alt="p.alt" :loading="open === p.slug ? 'eager' : 'lazy'" width="1600" height="1000">
+            </div>
             <p v-else-if="p.result" class="pull-result">{{ p.result }}</p>
           </div>
         </div>

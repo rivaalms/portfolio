@@ -78,7 +78,9 @@ export function convert({ profile, work, projects, skills }: Source) {
       const where = `Project "${p.title}"`
       if (!/^[a-z0-9-]+$/.test(p.slug)) problems.push(`${where}: slug "${p.slug}" may only hold a-z, 0-9 and dashes.`)
       need(p.year, `${where}: year is empty.`)
-      const cover = picture(p.images?.[0], `project-${p.slug}`, where)
+      // The dot keeps the second picture of "shop" apart from a project called "shop-2".
+      const [cover, ...pictures] = (p.images ?? []).flatMap((image: unknown, i: number) =>
+        picture(image, `project-${p.slug}${i ? `.${i + 1}` : ''}`, where) ?? [])
       if (!cover) warnings.push(`${where}: has no picture, the Work page shows its result instead.`)
       const name = p.shortName || p.title
       if (name.length > 24) warnings.push(`${where}: "${name}" is long for the shelf, fill in shortName.`)
@@ -95,6 +97,7 @@ export function convert({ profile, work, projects, skills }: Source) {
         stack: (names(p.skills).length ? names(p.skills) : p.techStack ?? []).join(', '),
         image: cover?.image ?? '',
         alt: cover?.alt ?? '',
+        pictures,
         story: text(p.description_html, where),
         url: p.demoUrl ?? '',
       }

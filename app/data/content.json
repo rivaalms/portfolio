@@ -105,6 +105,12 @@
       "stack": "TypeScript, Nuxt",
       "image": "/content/project-claim-recovery-strategy.webp",
       "alt": "Claim Recovery Dashboard",
+      "pictures": [
+        {
+          "image": "/content/project-claim-recovery-strategy.2.webp",
+          "alt": "Claim Recovery Worksheet"
+        }
+      ],
       "story": "<div class=\"payload-richtext\"><p>Hospitals were seeing too many BPJS claims rejected or left pending. The Claim Recovery Strategy system answers with automated validation of e-Klaim data.</p><p>The figures tell the story: rejections and pending cases went from 30% down to 5%, and Casemix turnaround time was cut by more than 40%.</p></div>",
       "url": ""
     },
@@ -121,6 +127,7 @@
       "stack": "WebRTC, WebSockets, SQL, NoSQL, Node.js, TypeScript, PHP, Nuxt, Laravel",
       "image": "",
       "alt": "",
+      "pictures": [],
       "story": "<div class=\"payload-richtext\"><p>The consultation room now stretches across the network. This multi-tenant telemedicine solution carries video calls over WebRTC and real-time chat over WebSockets, serving more than seven enterprise clients. Riva engineered it and managed it.</p></div>",
       "url": ""
     },
@@ -137,6 +144,7 @@
       "stack": "AI Pipeline, TypeScript, Nuxt, Go, Gin",
       "image": "",
       "alt": "",
+      "pictures": [],
       "story": "<div class=\"payload-richtext\"><p>Talk goes in, paperwork comes out. An end-to-end pipeline takes live audio from a consultation, runs it through Speech-to-Text and AI analysis, and returns SOAP notes along with suggested diagnoses.</p><p>The final edit belongs to the doctor: every suggested diagnosis has to be validated by the physician.</p></div>",
       "url": ""
     },
@@ -153,6 +161,7 @@
       "stack": "Nuxt, Elysia.js, Node.js, MQTT, WebSockets",
       "image": "",
       "alt": "",
+      "pictures": [],
       "story": "<div class=\"payload-richtext\"><p>The night shift gets a live feed. TeleICU shows patients&#39; ECG data in real time from a distance, so nurses can follow every patient&#39;s condition from the nurse station instead of checking room by room.</p><p><strong>How the signal travels</strong></p><ol class=\"list-number\"><li\n          class=\"\"\n          style=\"\"\n          value=\"1\"\n        >The ECG device publishes its data to the server over WebSocket.</li><li\n          class=\"\"\n          style=\"\"\n          value=\"2\"\n        >The server passes the data along through MQTT.</li><li\n          class=\"\"\n          style=\"\"\n          value=\"3\"\n        >A custom Node.js package, written by Riva and installed in the front end, picks up the data and translates it into a chart-ready stream.</li><li\n          class=\"\"\n          style=\"\"\n          value=\"4\"\n        >The front end draws the live signal with CanvasJS.</li></ol><p>The app itself runs on Nuxt and Elysia.js.</p></div>",
       "url": ""
     },
@@ -169,6 +178,7 @@
       "stack": "TypeScript, Nuxt",
       "image": "",
       "alt": "",
+      "pictures": [],
       "story": "<div class=\"payload-richtext\"><p>This story is still being written. The Coordination of Benefit system in development covers:</p><ul class=\"list-bullet\"><li\n          class=\"\"\n          style=\"\"\n          value=\"1\"\n        >automated split-billing between BPJS and private insurance</li><li\n          class=\"\"\n          style=\"\"\n          value=\"2\"\n        >real-time inpatient cost visibility for insurers</li><li\n          class=\"\"\n          style=\"\"\n          value=\"3\"\n        >centralized workflows for claim documents and communication</li></ul></div>",
       "url": ""
     },
@@ -185,6 +195,28 @@
       "stack": "TypeScript, Nuxt, Node.js, Go, Gin, SQL",
       "image": "/content/project-medisis.webp",
       "alt": "Medisis school dashboard",
+      "pictures": [
+        {
+          "image": "/content/project-medisis.2.webp",
+          "alt": "Medisis student's medical summary"
+        },
+        {
+          "image": "/content/project-medisis.3.webp",
+          "alt": "Medisis odontogram examination"
+        },
+        {
+          "image": "/content/project-medisis.4.webp",
+          "alt": "Medisis SPPG meal menu worksheet"
+        },
+        {
+          "image": "/content/project-medisis.5.webp",
+          "alt": "Medisis national dashboard"
+        },
+        {
+          "image": "/content/project-medisis.6.webp",
+          "alt": "Medisis national map of nutritional adequacy distribution"
+        }
+      ],
       "story": "<div class=\"payload-richtext\"><p>The school health room gets its own newsroom. Medisis is an information system for UKS (Usaha Kesehatan Sekolah), covering health activities inside schools, with monitoring access for puskesmas and district and provincial health offices.</p><p>For the national desk, a dedicated account role opens an overview and an executive information system (EIS) across the whole app, designed for stakeholders such as Kemenkes.</p><p><strong>In this edition</strong></p><ul class=\"list-bullet\"><li\n          class=\"\"\n          style=\"\"\n          value=\"1\"\n        >Student records, health screening programs and allergy data</li><li\n          class=\"\"\n          style=\"\"\n          value=\"2\"\n        >UKS visits, cases and interventions, with clinical review</li><li\n          class=\"\"\n          style=\"\"\n          value=\"3\"\n        >MBG meal menus checked against student allergies, plus portion records and food complaints</li><li\n          class=\"\"\n          style=\"\"\n          value=\"4\"\n        >Self-assessment on healthy habits, Smart UKS review and UKS inventory</li><li\n          class=\"\"\n          style=\"\"\n          value=\"5\"\n        >Alerts, data-quality checks, dashboards and exportable reports</li><li\n          class=\"\"\n          style=\"\"\n          value=\"6\"\n        >Separate portals for students, guardians and meal providers (SPPG)</li></ul></div>",
       "url": ""
     },
@@ -201,6 +233,7 @@
       "stack": "TypeScript, Nuxt",
       "image": "",
       "alt": "",
+      "pictures": [],
       "story": "<div class=\"payload-richtext\"><p>Every clinic runs on many desks. E-Klinik Transmedic puts them on the same page: a management information system for clinics, with a front end built in Nuxt.</p><p><strong>In this edition</strong></p><ul class=\"list-bullet\"><li\n          class=\"\"\n          style=\"\"\n          value=\"1\"\n        >Patient registration, outpatient and emergency care</li><li\n          class=\"\"\n          style=\"\"\n          value=\"2\"\n        >Medical check-ups and electronic medical records</li><li\n          class=\"\"\n          style=\"\"\n          value=\"3\"\n        >Clinical pathology lab and pharmacy</li><li\n          class=\"\"\n          style=\"\"\n          value=\"4\"\n        >Cashier and payment transactions</li><li\n          class=\"\"\n          style=\"\"\n          value=\"5\"\n        >An executive dashboard for clinic leadership</li></ul></div>",
       "url": ""
     },
@@ -217,6 +250,7 @@
       "stack": "WebRTC, WebSockets, SQL, NoSQL, Node.js, TypeScript, PHP, Nuxt, Laravel",
       "image": "",
       "alt": "",
+      "pictures": [],
       "story": "<div class=\"payload-richtext\"><p>When patients live far from a clinic, the clinic takes to the road. This software suite supports the mobile clinics of Banten Sehat, a priority health program of the Banten Provincial Government.</p><p><strong>In this edition</strong></p><ul class=\"list-bullet\"><li\n          class=\"\"\n          style=\"\"\n          value=\"1\"\n        >Patient management and point of sale for the mobile units</li><li\n          class=\"\"\n          style=\"\"\n          value=\"2\"\n        >Teleconsultation that connects remote communities with specialist doctors</li><li\n          class=\"\"\n          style=\"\"\n          value=\"3\"\n        >A TeleICU module, integrated through a PACS viewer embedded in the app</li></ul><p>The service launched on 4 June 2025 with two units, assigned to Pandeglang and Lebak.</p></div>",
       "url": ""
     },
@@ -233,6 +267,7 @@
       "stack": "Vue.js, Nuxt",
       "image": "",
       "alt": "",
+      "pictures": [],
       "story": "<div class=\"payload-richtext\"><p>Where did the stock come from? The hospital never has to ask. E-Logistic manages hospital supplies on a consignment model: the warehouse stays stocked, and the hospital pays one party, the consignment operator.</p><p>The operator runs the supply line behind the scenes, from drafting purchase orders to paying distributors, and can split sourcing across several distributors when needed.</p><p><strong>In this edition</strong></p><ul class=\"list-bullet\"><li\n          class=\"\"\n          style=\"\"\n          value=\"1\"\n        >Automatic alerts when stock runs low</li><li\n          class=\"\"\n          style=\"\"\n          value=\"2\"\n        >Purchase order (PO) and delivery order (DO) processing</li><li\n          class=\"\"\n          style=\"\"\n          value=\"3\"\n        >Hospital billing and distributor payments, with a bank as intermediary</li><li\n          class=\"\"\n          style=\"\"\n          value=\"4\"\n        >Monitoring of hospital stock and medicine availability at distributors</li><li\n          class=\"\"\n          style=\"\"\n          value=\"5\"\n        >Invoice tracking for hospitals and distributors</li></ul></div>",
       "url": ""
     },
@@ -249,6 +284,16 @@
       "stack": "TypeScript, Vue.js, Nuxt",
       "image": "/content/project-boncos.webp",
       "alt": "Boncos calculator",
+      "pictures": [
+        {
+          "image": "/content/project-boncos.2.webp",
+          "alt": "Boncos bill splitting"
+        },
+        {
+          "image": "/content/project-boncos.3.webp",
+          "alt": "Boncos Landing Page"
+        }
+      ],
       "story": "<div class=\"payload-richtext\"><p>Group orders are fun until someone has to do the math. Boncos takes the items on a receipt, adds the shipping, taxes and service fees, subtracts the discounts, and works out what each item really cost.</p><p><strong>In this edition</strong></p><ul class=\"list-bullet\"><li\n          class=\"\"\n          style=\"\"\n          value=\"1\"\n        >Proportional split of extra costs and discounts, flat or percentage-based</li><li\n          class=\"\"\n          style=\"\"\n          value=\"2\"\n        >Items assigned to the people who ordered them, with a total for each person</li><li\n          class=\"\"\n          style=\"\"\n          value=\"3\"\n        >Receipt scanning with AI-powered OCR</li><li\n          class=\"\"\n          style=\"\"\n          value=\"4\"\n        >Shareable results, with payment information included</li><li\n          class=\"\"\n          style=\"\"\n          value=\"5\"\n        >English and Indonesian versions, plus a guided walkthrough for first-time users</li></ul><p>A personal project, open source under the MIT license.</p></div>",
       "url": "https://boncos.rivaalmero.me"
     }

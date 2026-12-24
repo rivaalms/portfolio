@@ -68,6 +68,14 @@ test('a project without a picture is let through with a note', () => {
   assert.ok(warnings.some(w => w.includes('no picture')))
 })
 
+test('every picture is copied: the first is the cover, drafts are skipped', () => {
+  const { content, files } = convert(source({ projects: [{ ...project, images: [picture, 7, { ...picture, alt: 'Another' }] }] }))
+  const [p] = content.projects
+  assert.equal(p!.image, '/content/project-online-shop.png')
+  assert.deepEqual(p!.pictures, [{ image: '/content/project-online-shop.3.png', alt: 'Another' }])
+  assert.equal(files.size, 2)
+})
+
 test('periods', () => {
   assert.equal(period('2024-01-01T12:00:00.000Z'), '2024 to now')
   assert.equal(period('2020-03-01T12:00:00.000Z', '2022-01-01T12:00:00.000Z'), '2020 to 2022')

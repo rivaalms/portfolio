@@ -15,6 +15,7 @@ export type Project = {
   stack: string
   image: string // empty when the project has no picture
   alt: string
+  pictures: { image: string, alt: string }[] // the ones after the first, shown with the story
   story: string // HTML
   url: string
 }
