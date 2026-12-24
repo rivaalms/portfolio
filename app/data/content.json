@@ -185,7 +185,7 @@
     {
       "slug": "medisis",
       "name": "Medisis",
-      "highlight": false,
+      "highlight": true,
       "title": "Medisis Puts School Health on the Record",
       "summary": "An information system for UKS, the school health program, with monitoring by puskesmas and government health offices.",
       "result": "In development: one place to manage school health activities, with puskesmas and health offices able to keep watch.",
@@ -274,7 +274,7 @@
     {
       "slug": "boncos",
       "name": "Boncos",
-      "highlight": false,
+      "highlight": true,
       "title": "Friends Settle the Bill, Peace Holds",
       "summary": "An open-source bill-splitting calculator that spreads shipping, taxes and discounts fairly across every item.",
       "result": "Everyone pays their real share, with extra costs and discounts divided in proportion to what each person ordered.",
